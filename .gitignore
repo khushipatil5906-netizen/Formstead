@@ -1,0 +1,34 @@
+# Dependencies & virtualenvs
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+
+# Build outputs
+dist/
+**/dist/
+.next/
+**/.next/
+out/
+*.tsbuildinfo
+
+# Local env & secrets
+.env
+.env.local
+server/.env
+**/.env.local
+
+# Local databases & generated artifacts
+*.db
+*.sqlite
+*.sqlite3
+output/
+**/output/
+
+# OS / editor
+.DS_Store
+Thumbs.db

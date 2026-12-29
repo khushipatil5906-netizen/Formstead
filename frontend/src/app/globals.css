@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F8F9F7;
+  --foreground: #111827;
+  --primary: #143D2B;
+  --secondary: #1F7A52;
+  --accent: #3B6E8C;
+  --surface: #FFFFFF;
+  --border: #E2E6E1;
+  --muted: #5B6470;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Subtle architectural grid background utility */
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 61, 43, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 61, 43, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F3F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C6CEC8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9AA69E;
+}

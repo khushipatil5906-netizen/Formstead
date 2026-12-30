@@ -10,6 +10,9 @@
       11.5
     ]
   },
+  "table": {
+    "radius": 22.5
+  },
   "house": {
     "x": [
       -5.0,
@@ -33,22 +36,118 @@
       9.3
     ]
   },
+  "timeline": {
+    "tableEnd": 0.08,
+    "planStart": 0.08,
+    "planEnd": 0.14,
+    "riseStart": 0.14,
+    "riseEnd": 0.22,
+    "tourStart": 0.22,
+    "tourEnd": 0.92,
+    "pullbackStart": 0.92
+  },
   "doors": {
     "mainDoorRange": [
-      0.005,
-      0.11
+      0.225,
+      0.305
     ],
     "terraceDoorRange": [
-      0.935,
-      0.995
+      0.77,
+      0.835
     ]
   },
   "stops": [
     {
       "t": 0.0,
+      "room": "Architect Table",
+      "stage": "table",
+      "floor": -1,
+      "fov": 45,
+      "pos": [
+        0.0,
+        44.0,
+        36.8
+      ],
+      "look": [
+        0.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    {
+      "t": 0.08,
+      "room": "Architect Table",
+      "stage": "table",
+      "floor": -1,
+      "fov": 45,
+      "pos": [
+        0.0,
+        44.0,
+        36.8
+      ],
+      "look": [
+        0.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    {
+      "t": 0.14,
+      "room": "Ground Plan",
+      "stage": "plan",
+      "floor": -1,
+      "fov": 45,
+      "pos": [
+        0.0,
+        44.0,
+        36.8
+      ],
+      "look": [
+        0.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    {
+      "t": 0.18,
+      "room": "Rising Model",
+      "stage": "rise",
+      "floor": -1,
+      "fov": 45,
+      "pos": [
+        -11.0,
+        26.0,
+        32.0
+      ],
+      "look": [
+        0.5,
+        1.4,
+        -0.5
+      ]
+    },
+    {
+      "t": 0.22,
+      "room": "Villa Arrival",
+      "stage": "rise",
+      "floor": -1,
+      "fov": 45,
+      "pos": [
+        -9.5,
+        8.8,
+        19.5
+      ],
+      "look": [
+        0.0,
+        2.2,
+        1.0
+      ]
+    },
+    {
+      "t": 0.24,
       "room": "Main Entrance",
+      "stage": "outside",
       "floor": 0,
-      "fov": 52,
+      "fov": 50,
       "pos": [
         -1.7,
         2.0,
@@ -56,13 +155,14 @@
       ],
       "look": [
         -1.7,
-        1.88,
+        1.9,
         1.0
       ]
     },
     {
-      "t": 0.04,
+      "t": 0.258,
       "room": "Main Door",
+      "stage": "outside",
       "floor": 0,
       "fov": 58,
       "pos": [
@@ -77,8 +177,9 @@
       ]
     },
     {
-      "t": 0.08,
+      "t": 0.27,
       "room": "Entry Hallway",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -93,40 +194,60 @@
       ]
     },
     {
-      "t": 0.12,
-      "room": "Puja Doorway",
+      "t": 0.292,
+      "room": "Entry Hallway",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
         -1.7,
         2.0,
-        1.75
+        2.15
+      ],
+      "look": [
+        -1.7,
+        1.92,
+        -3.5
+      ]
+    },
+    {
+      "t": 0.308,
+      "room": "Puja Doorway",
+      "stage": "inside",
+      "floor": 0,
+      "fov": 62,
+      "pos": [
+        -1.7,
+        2.0,
+        1.9
       ],
       "look": [
         -4.5,
         1.75,
-        1.75
+        1.9
       ]
     },
     {
-      "t": 0.16,
+      "t": 0.332,
       "room": "Puja Doorway",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
         -1.7,
         2.0,
-        1.75
+        1.9
       ],
       "look": [
         -4.5,
-        1.7,
-        1.75
+        1.72,
+        1.9
       ]
     },
     {
-      "t": 0.21,
+      "t": 0.348,
       "room": "Entry Hallway",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -141,8 +262,9 @@
       ]
     },
     {
-      "t": 0.25,
+      "t": 0.36,
       "room": "Ground Bedroom",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -157,8 +279,9 @@
       ]
     },
     {
-      "t": 0.28,
+      "t": 0.372,
       "room": "Ground Bedroom",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -173,8 +296,9 @@
       ]
     },
     {
-      "t": 0.31,
+      "t": 0.39,
       "room": "Ground Bedroom",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -189,8 +313,9 @@
       ]
     },
     {
-      "t": 0.35,
+      "t": 0.402,
       "room": "Entry Hallway",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -205,8 +330,9 @@
       ]
     },
     {
-      "t": 0.39,
+      "t": 0.414,
       "room": "Entry Hallway",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -221,8 +347,9 @@
       ]
     },
     {
-      "t": 0.43,
+      "t": 0.424,
       "room": "Living Room",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -237,8 +364,9 @@
       ]
     },
     {
-      "t": 0.46,
+      "t": 0.432,
       "room": "Living Room",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -253,8 +381,9 @@
       ]
     },
     {
-      "t": 0.49,
+      "t": 0.45,
       "room": "Living Room",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -269,8 +398,9 @@
       ]
     },
     {
-      "t": 0.52,
+      "t": 0.46,
       "room": "Dining",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -285,8 +415,9 @@
       ]
     },
     {
-      "t": 0.55,
+      "t": 0.468,
       "room": "Dining",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -301,8 +432,9 @@
       ]
     },
     {
-      "t": 0.58,
+      "t": 0.484,
       "room": "Dining",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -317,8 +449,9 @@
       ]
     },
     {
-      "t": 0.61,
+      "t": 0.492,
       "room": "Kitchen",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -333,8 +466,9 @@
       ]
     },
     {
-      "t": 0.635,
+      "t": 0.498,
       "room": "Kitchen",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -349,8 +483,9 @@
       ]
     },
     {
-      "t": 0.655,
+      "t": 0.512,
       "room": "Kitchen",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -365,8 +500,9 @@
       ]
     },
     {
-      "t": 0.675,
+      "t": 0.516,
       "room": "Living Room",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -381,8 +517,9 @@
       ]
     },
     {
-      "t": 0.695,
+      "t": 0.519,
       "room": "Living Room",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -397,8 +534,9 @@
       ]
     },
     {
-      "t": 0.72,
-      "room": "Back to Hall",
+      "t": 0.522,
+      "room": "Entry Hallway",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -413,8 +551,9 @@
       ]
     },
     {
-      "t": 0.735,
+      "t": 0.529,
       "room": "Staircase",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -429,8 +568,9 @@
       ]
     },
     {
-      "t": 0.755,
+      "t": 0.539,
       "room": "Staircase",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -445,8 +585,9 @@
       ]
     },
     {
-      "t": 0.77,
+      "t": 0.549,
       "room": "Staircase",
+      "stage": "inside",
       "floor": 0,
       "fov": 62,
       "pos": [
@@ -461,8 +602,9 @@
       ]
     },
     {
-      "t": 0.79,
+      "t": 0.56,
       "room": "Upper Landing",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -477,8 +619,9 @@
       ]
     },
     {
-      "t": 0.808,
+      "t": 0.576,
       "room": "Upper Landing",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -493,8 +636,26 @@
       ]
     },
     {
-      "t": 0.828,
+      "t": 0.594,
+      "room": "Upper Landing",
+      "stage": "inside",
+      "floor": 1,
+      "fov": 62,
+      "pos": [
+        -1.7,
+        5.2,
+        0.12
+      ],
+      "look": [
+        -1.7,
+        5.12,
+        -3.5
+      ]
+    },
+    {
+      "t": 0.612,
       "room": "Kids Bedroom",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -509,8 +670,9 @@
       ]
     },
     {
-      "t": 0.848,
+      "t": 0.638,
       "room": "Kids Bedroom",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -525,8 +687,9 @@
       ]
     },
     {
-      "t": 0.865,
+      "t": 0.656,
       "room": "Family Lounge",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -541,8 +704,9 @@
       ]
     },
     {
-      "t": 0.885,
+      "t": 0.678,
       "room": "Family Lounge",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -557,8 +721,9 @@
       ]
     },
     {
-      "t": 0.9,
+      "t": 0.694,
       "room": "Study Doorway",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -573,8 +738,9 @@
       ]
     },
     {
-      "t": 0.92,
+      "t": 0.722,
       "room": "Study Doorway",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -589,8 +755,9 @@
       ]
     },
     {
-      "t": 0.94,
+      "t": 0.74,
       "room": "Master Bedroom",
+      "stage": "inside",
       "floor": 1,
       "fov": 62,
       "pos": [
@@ -605,8 +772,26 @@
       ]
     },
     {
-      "t": 0.956,
+      "t": 0.758,
       "room": "Master Bedroom",
+      "stage": "inside",
+      "floor": 1,
+      "fov": 62,
+      "pos": [
+        4.9,
+        5.2,
+        0.7
+      ],
+      "look": [
+        5.0,
+        5.1000000000000005,
+        4.6
+      ]
+    },
+    {
+      "t": 0.778,
+      "room": "Master Bedroom",
+      "stage": "inside",
       "floor": 1,
       "fov": 60,
       "pos": [
@@ -621,8 +806,9 @@
       ]
     },
     {
-      "t": 0.974,
+      "t": 0.808,
       "room": "Front Terrace",
+      "stage": "outside",
       "floor": 1,
       "fov": 56,
       "pos": [
@@ -637,24 +823,43 @@
       ]
     },
     {
-      "t": 0.99,
-      "room": "Pullback",
+      "t": 0.838,
+      "room": "Front Terrace",
+      "stage": "outside",
       "floor": 1,
-      "fov": 50,
+      "fov": 52,
       "pos": [
-        -4.0,
-        6.8,
-        13.5
+        5.0,
+        5.2,
+        4.0
       ],
       "look": [
         1.0,
-        2.5,
-        1.5
+        1.4,
+        7.6
       ]
     },
     {
-      "t": 1.0,
-      "room": "Full Residence",
+      "t": 0.868,
+      "room": "Exterior View",
+      "stage": "outside",
+      "floor": 1,
+      "fov": 45,
+      "pos": [
+        -4.0,
+        6.8,
+        14.5
+      ],
+      "look": [
+        0.5,
+        2.2,
+        1.2
+      ]
+    },
+    {
+      "t": 0.892,
+      "room": "Pool & Carport",
+      "stage": "outside",
       "floor": 1,
       "fov": 45,
       "pos": [
@@ -666,6 +871,57 @@
         0.0,
         2.0,
         1.0
+      ]
+    },
+    {
+      "t": 0.92,
+      "room": "Pool & Carport",
+      "stage": "outside",
+      "floor": 1,
+      "fov": 45,
+      "pos": [
+        -15.0,
+        9.0,
+        22.0
+      ],
+      "look": [
+        0.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "t": 0.96,
+      "room": "Scale Model",
+      "stage": "model",
+      "floor": -1,
+      "fov": 45,
+      "pos": [
+        -19.0,
+        26.0,
+        32.0
+      ],
+      "look": [
+        0.0,
+        0.8,
+        0.0
+      ]
+    },
+    {
+      "t": 1.0,
+      "room": "Scale Model",
+      "stage": "model",
+      "floor": -1,
+      "fov": 45,
+      "pos": [
+        -18.0,
+        36.0,
+        38.0
+      ],
+      "look": [
+        0.0,
+        0.2,
+        -1.0
       ]
     }
   ]

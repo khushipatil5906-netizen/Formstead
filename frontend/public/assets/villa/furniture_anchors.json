@@ -1,0 +1,495 @@
+[
+  {
+    "name": "Furn_GF_Hall_Console",
+    "room": "Entry Hallway",
+    "floor": 0,
+    "pos": [
+      -1.0,
+      0.45,
+      1.2
+    ],
+    "size": [
+      0.35,
+      0.82,
+      1.1
+    ],
+    "rotY": 0,
+    "category": "console"
+  },
+  {
+    "name": "Furn_GF_Puja_Mandir",
+    "room": "Puja Room",
+    "floor": 0,
+    "pos": [
+      -4.47,
+      0.45,
+      1.9
+    ],
+    "size": [
+      0.62,
+      2.22,
+      1.0
+    ],
+    "rotY": 90,
+    "category": "mandir"
+  },
+  {
+    "name": "Furn_GF_Puja_Lamp_L",
+    "room": "Puja Room",
+    "floor": 0,
+    "pos": [
+      -4.02,
+      0.45,
+      1.25
+    ],
+    "size": [
+      0.28,
+      0.9,
+      0.28
+    ],
+    "rotY": 0,
+    "category": "brass_lamp"
+  },
+  {
+    "name": "Furn_GF_Puja_Lamp_R",
+    "room": "Puja Room",
+    "floor": 0,
+    "pos": [
+      -4.02,
+      0.45,
+      2.55
+    ],
+    "size": [
+      0.28,
+      0.9,
+      0.28
+    ],
+    "rotY": 0,
+    "category": "brass_lamp"
+  },
+  {
+    "name": "Furn_GF_Bed_King",
+    "room": "Ground Bedroom",
+    "floor": 0,
+    "pos": [
+      -3.75,
+      0.45,
+      -5.85
+    ],
+    "size": [
+      1.95,
+      1.05,
+      2.05
+    ],
+    "rotY": 0,
+    "category": "bed"
+  },
+  {
+    "name": "Furn_GF_Bed_Wardrobe",
+    "room": "Ground Bedroom",
+    "floor": 0,
+    "pos": [
+      -1.35,
+      0.45,
+      -6.55
+    ],
+    "size": [
+      0.6,
+      2.2,
+      1.8
+    ],
+    "rotY": 0,
+    "category": "wardrobe"
+  },
+  {
+    "name": "Furn_GF_Bed_SideTable",
+    "room": "Ground Bedroom",
+    "floor": 0,
+    "pos": [
+      -4.55,
+      0.45,
+      -4.55
+    ],
+    "size": [
+      0.45,
+      0.52,
+      0.45
+    ],
+    "rotY": 0,
+    "category": "side_table"
+  },
+  {
+    "name": "Furn_GF_Living_Sofa",
+    "room": "Living Room",
+    "floor": 0,
+    "pos": [
+      6.7,
+      0.45,
+      0.55
+    ],
+    "size": [
+      0.95,
+      0.82,
+      2.9
+    ],
+    "rotY": -90,
+    "category": "sofa"
+  },
+  {
+    "name": "Furn_GF_Living_CoffeeTbl",
+    "room": "Living Room",
+    "floor": 0,
+    "pos": [
+      5.55,
+      0.45,
+      1.7
+    ],
+    "size": [
+      0.8,
+      0.42,
+      1.25
+    ],
+    "rotY": 0,
+    "category": "coffee_table"
+  },
+  {
+    "name": "Furn_GF_Living_Rug",
+    "room": "Living Room",
+    "floor": 0,
+    "pos": [
+      5.6,
+      0.45,
+      1.45
+    ],
+    "size": [
+      2.6,
+      0.02,
+      3.2
+    ],
+    "rotY": 0,
+    "category": "rug"
+  },
+  {
+    "name": "Furn_GF_Living_Armchair",
+    "room": "Living Room",
+    "floor": 0,
+    "pos": [
+      3.5,
+      0.45,
+      2.1
+    ],
+    "size": [
+      0.82,
+      0.85,
+      0.82
+    ],
+    "rotY": 155,
+    "category": "armchair"
+  },
+  {
+    "name": "Furn_GF_Living_TVWall",
+    "room": "Living Room",
+    "floor": 0,
+    "pos": [
+      7.55,
+      0.45,
+      2.05
+    ],
+    "size": [
+      0.35,
+      1.65,
+      1.6
+    ],
+    "rotY": -90,
+    "category": "tv_unit"
+  },
+  {
+    "name": "Furn_GF_Dining_Table",
+    "room": "Dining",
+    "floor": 0,
+    "pos": [
+      1.15,
+      0.45,
+      -5.8
+    ],
+    "size": [
+      1.8,
+      0.76,
+      0.95
+    ],
+    "rotY": 0,
+    "category": "dining_table_6"
+  },
+  {
+    "name": "Furn_GF_Dining_Pendant",
+    "room": "Dining",
+    "floor": 0,
+    "pos": [
+      1.15,
+      2.6,
+      -5.8
+    ],
+    "size": [
+      0.9,
+      0.35,
+      0.4
+    ],
+    "rotY": 0,
+    "category": "pendant"
+  },
+  {
+    "name": "Furn_GF_Kitchen_CounterN",
+    "room": "Kitchen",
+    "floor": 0,
+    "pos": [
+      5.5,
+      0.45,
+      -6.5
+    ],
+    "size": [
+      4.4,
+      0.9,
+      0.65
+    ],
+    "rotY": 0,
+    "category": "kitchen_counter"
+  },
+  {
+    "name": "Furn_GF_Kitchen_CounterE",
+    "room": "Kitchen",
+    "floor": 0,
+    "pos": [
+      7.48,
+      0.45,
+      -4.4
+    ],
+    "size": [
+      0.65,
+      0.9,
+      3.8
+    ],
+    "rotY": -90,
+    "category": "kitchen_hob_sink"
+  },
+  {
+    "name": "Furn_GF_Kitchen_Fridge",
+    "room": "Kitchen",
+    "floor": 0,
+    "pos": [
+      7.38,
+      0.45,
+      -2.55
+    ],
+    "size": [
+      0.72,
+      1.85,
+      0.78
+    ],
+    "rotY": -90,
+    "category": "fridge"
+  },
+  {
+    "name": "Furn_UF_Bath_Vanity",
+    "room": "Bathroom",
+    "floor": 1,
+    "pos": [
+      -4.45,
+      3.65,
+      1.9
+    ],
+    "size": [
+      0.55,
+      0.86,
+      1.1
+    ],
+    "rotY": 90,
+    "category": "vanity"
+  },
+  {
+    "name": "Furn_UF_Kids_Bed",
+    "room": "Kids Bedroom",
+    "floor": 1,
+    "pos": [
+      -3.75,
+      3.65,
+      -5.85
+    ],
+    "size": [
+      1.35,
+      0.95,
+      2.0
+    ],
+    "rotY": 0,
+    "category": "bed_single"
+  },
+  {
+    "name": "Furn_UF_Kids_Desk",
+    "room": "Kids Bedroom",
+    "floor": 1,
+    "pos": [
+      -1.65,
+      3.65,
+      -6.4
+    ],
+    "size": [
+      1.25,
+      0.75,
+      0.6
+    ],
+    "rotY": 0,
+    "category": "study_desk"
+  },
+  {
+    "name": "Furn_UF_Study_Desk",
+    "room": "Study",
+    "floor": 1,
+    "pos": [
+      1.25,
+      3.65,
+      -6.4
+    ],
+    "size": [
+      1.55,
+      0.75,
+      0.65
+    ],
+    "rotY": 0,
+    "category": "study_desk"
+  },
+  {
+    "name": "Furn_UF_Study_Bookshelf",
+    "room": "Study",
+    "floor": 1,
+    "pos": [
+      2.65,
+      3.65,
+      -4.6
+    ],
+    "size": [
+      0.42,
+      2.25,
+      2.2
+    ],
+    "rotY": -90,
+    "category": "bookshelf"
+  },
+  {
+    "name": "Furn_UF_Lounge_Loveseat",
+    "room": "Family Lounge",
+    "floor": 1,
+    "pos": [
+      0.6,
+      3.65,
+      2.2
+    ],
+    "size": [
+      1.8,
+      0.82,
+      0.88
+    ],
+    "rotY": 180,
+    "category": "loveseat"
+  },
+  {
+    "name": "Furn_UF_Master_Bed",
+    "room": "Master Bedroom",
+    "floor": 1,
+    "pos": [
+      6.7,
+      3.65,
+      0.3
+    ],
+    "size": [
+      2.05,
+      1.05,
+      2.15
+    ],
+    "rotY": -90,
+    "category": "bed_king"
+  },
+  {
+    "name": "Furn_UF_Master_Wardrobe",
+    "room": "Master Bath",
+    "floor": 1,
+    "pos": [
+      5.5,
+      3.65,
+      -6.55
+    ],
+    "size": [
+      2.4,
+      2.3,
+      0.62
+    ],
+    "rotY": 0,
+    "category": "wardrobe"
+  },
+  {
+    "name": "Furn_UF_Terrace_Lounger_L",
+    "room": "Front Terrace",
+    "floor": 1,
+    "pos": [
+      0.9,
+      3.65,
+      4.05
+    ],
+    "size": [
+      0.78,
+      0.48,
+      1.85
+    ],
+    "rotY": 0,
+    "category": "lounger"
+  },
+  {
+    "name": "Furn_UF_Terrace_Lounger_R",
+    "room": "Front Terrace",
+    "floor": 1,
+    "pos": [
+      7.05,
+      3.65,
+      4.05
+    ],
+    "size": [
+      0.78,
+      0.48,
+      1.85
+    ],
+    "rotY": 0,
+    "category": "lounger"
+  },
+  {
+    "name": "Furn_Ext_Pool_Lounger_1",
+    "room": "Pool Deck",
+    "floor": 0,
+    "pos": [
+      2.8,
+      0.06,
+      9.8
+    ],
+    "size": [
+      1.95,
+      0.45,
+      0.75
+    ],
+    "rotY": 90,
+    "category": "pool_lounger"
+  },
+  {
+    "name": "Furn_Ext_Pool_Lounger_2",
+    "room": "Pool Deck",
+    "floor": 0,
+    "pos": [
+      5.6,
+      0.06,
+      9.8
+    ],
+    "size": [
+      1.95,
+      0.45,
+      0.75
+    ],
+    "rotY": 90,
+    "category": "pool_lounger"
+  }
+]

@@ -63,12 +63,15 @@ export function MEPPlanner({ floorPlan, mep, onRegenerateMEP, busy = false }: Pr
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#D4DCD5] bg-[#EEF3EF] px-4 py-2.5 text-xs text-[#143D2B]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-[#D9A86C] bg-[#1B1E21] text-[#F4F1EB] px-4 py-3 text-xs">
         <span>
-          <strong>Preliminary MEP Services Plan:</strong> Conceptual electrical, water supply, and drainage routing. Must be certified by a licensed MEP engineer before execution.
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D9A86C] mr-2">
+            Preliminary MEP
+          </span>
+          Conceptual electrical, water supply &amp; drainage routing. Must be certified by a licensed MEP engineer.
         </span>
-        <Button size="sm" variant="outline" onClick={onRegenerateMEP} disabled={busy}>
-          <RefreshCw className="h-3.5 w-3.5" /> Recompute MEP Routes
+        <Button size="sm" variant="cream" onClick={onRegenerateMEP} disabled={busy}>
+          <RefreshCw className="h-3 w-3" aria-hidden="true" /> Recompute Routes
         </Button>
       </div>
 
@@ -80,8 +83,10 @@ export function MEPPlanner({ floorPlan, mep, onRegenerateMEP, busy = false }: Pr
                 <button
                   key={idx}
                   onClick={() => setSelectedFloor(idx)}
-                  className={`px-3 py-1 rounded text-xs font-medium cursor-pointer ${
-                    selectedFloor === idx ? "bg-[#143D2B] text-white" : "bg-[#F3F5F2] text-[#374151]"
+                  className={`px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.1em] border cursor-pointer transition-colors ${
+                    selectedFloor === idx
+                      ? "bg-[#1B1E21] text-[#F4F1EB] border-[#1B1E21]"
+                      : "border-[#1C1B19]/18 text-[#605D57] hover:border-[#1C1B19]"
                   }`}
                 >
                   {idx === 0 ? "Ground Floor" : `Floor ${idx}`}
@@ -117,7 +122,7 @@ export function MEPPlanner({ floorPlan, mep, onRegenerateMEP, busy = false }: Pr
             </div>
           </div>
 
-          <div className="overflow-auto rounded border border-[#E2E6E1] bg-[#FAFBF9] h-[500px] flex items-center justify-center">
+          <div className="overflow-auto border border-[#1C1B19]/14 bg-[#EFECE6]/55 h-[500px] flex items-center justify-center">
             <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-full">
               <rect
                 x={pad}

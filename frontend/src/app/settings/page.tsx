@@ -90,12 +90,19 @@ export default function SettingsPage() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#EFECE6] pt-16">
       <Navbar />
-      <main className="mx-auto w-full max-w-2xl px-4 sm:px-6 py-8 space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-[#111827]">User Profile &amp; Settings</h1>
-          <p className="text-xs text-[#5B6470]">Configure your default regional rates and land measurement units.</p>
+      <main className="mx-auto w-full max-w-2xl px-4 sm:px-8 py-10 space-y-8">
+        <div className="border-b border-[#1C1B19]/14 pb-6">
+          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1B4332] mb-1">
+            Studio Preferences
+          </div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-[#1C1B19]">
+            Profile &amp; Settings
+          </h1>
+          <p className="text-xs text-[#605D57] mt-1">
+            Configure your default regional rates and land measurement units.
+          </p>
         </div>
         <SettingsForm key={user.id} user={user} refreshUser={refreshUser} />
       </main>

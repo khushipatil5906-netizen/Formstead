@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
@@ -37,17 +37,83 @@ const INITIAL_REQ: ProjectRequirements = {
   regional_tier: "Pune / Tier-1",
 };
 
-export default function NewProjectWizardPage() {
+const TYPOLOGY_PRESETS: Record<string, Partial<ProjectRequirements>> = {
+  bungalow: {
+    project_name: "3BHK Bungalow Concept",
+    plot_area_value: 3,
+    plot_area_unit: "guntha",
+    plot_width_ft: 54,
+    plot_depth_ft: 60,
+    building_type: "Bungalow",
+    floors: "G",
+    bedrooms: 3,
+    bathrooms: 3,
+    balcony: 1,
+    design_style: "Minimalist",
+  },
+  "courtyard-villa": {
+    project_name: "Courtyard Villa Study",
+    plot_area_value: 5,
+    plot_area_unit: "guntha",
+    plot_width_ft: 60,
+    plot_depth_ft: 90,
+    building_type: "Villa",
+    floors: "G+1",
+    bedrooms: 4,
+    bathrooms: 4,
+    balcony: 2,
+    design_style: "Contemporary",
+  },
+  "joint-family": {
+    project_name: "G+2 Joint Family Residence",
+    plot_area_value: 8,
+    plot_area_unit: "guntha",
+    plot_width_ft: 72,
+    plot_depth_ft: 120,
+    plot_shape: "Corner Plot",
+    building_type: "Independent House",
+    floors: "G+2",
+    bedrooms: 6,
+    bathrooms: 6,
+    balcony: 4,
+    parking: 2,
+    design_style: "Modern",
+  },
+  farmhouse: {
+    project_name: "Deccan Farmhouse Pavilion",
+    plot_area_value: 0.5,
+    plot_area_unit: "acres",
+    plot_width_ft: 120,
+    plot_depth_ft: 180,
+    building_type: "Bungalow",
+    floors: "G",
+    bedrooms: 3,
+    bathrooms: 3,
+    balcony: 2,
+    parking: 2,
+    design_style: "Luxury",
+  },
+};
+
+function NewProjectWizardInner() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const typology = searchParams.get("typology") || "";
   const [step, setStep] = useState(1);
-  const [req, setReq] = useState<ProjectRequirements>(INITIAL_REQ);
+  const [req, setReq] = useState<ProjectRequirements>(() => ({
+    ...INITIAL_REQ,
+    ...(typology && TYPOLOGY_PRESETS[typology] ? TYPOLOGY_PRESETS[typology] : {}),
+  }));
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && !user) router.push("/login");
-  }, [user, authLoading, router]);
+    if (!authLoading && !user) {
+      const next = typology ? `/projects/new?typology=${encodeURIComponent(typology)}` : "/projects/new";
+      router.push(`/login?next=${encodeURIComponent(next)}`);
+    }
+  }, [user, authLoading, router, typology]);
 
   const areaSqft = convertUnitToSqft(req.plot_area_value || 0, req.plot_area_unit);
   const areaSqm = (areaSqft / 10.7639104).toFixed(1);
@@ -88,12 +154,17 @@ export default function NewProjectWizardPage() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#EFECE6] pt-16">
       <Navbar />
-      <main className="mx-auto w-full max-w-4xl px-4 sm:px-6 py-8 space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-[#111827]">New Residential Project Wizard</h1>
-          <p className="text-xs text-[#5B6470] mt-0.5">
+      <main className="mx-auto w-full max-w-4xl px-4 sm:px-8 py-10 space-y-8">
+        <div className="border-b border-[#1C1B19]/14 pb-6">
+          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1B4332] mb-1">
+            New Feasibility Brief
+          </div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-[#1C1B19]">
+            Create Residential Project
+          </h1>
+          <p className="text-xs text-[#605D57] mt-1">
             Define plot geometry, setbacks, room program, and architectural style to generate your concept studio.
           </p>
         </div>
@@ -438,5 +509,19 @@ export default function NewProjectWizardPage() {
         </Card>
       </main>
     </div>
+  );
+}
+
+export default function NewProjectWizardPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#EFECE6] pt-16">
+          <div className="fixed top-0 left-0 right-0 h-16 border-b border-[#1C1B19]/12 bg-[#EFECE6]/92" />
+        </div>
+      }
+    >
+      <NewProjectWizardInner />
+    </Suspense>
   );
 }

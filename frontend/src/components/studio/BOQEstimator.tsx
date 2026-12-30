@@ -59,20 +59,23 @@ export function BOQEstimator({ projectId, boq, onSaveBOQ, busy = false }: Props)
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#D4DCD5] bg-[#EEF3EF] px-4 py-2.5 text-xs text-[#143D2B]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-[#D9A86C] bg-[#1B1E21] text-[#F4F1EB] px-4 py-3 text-xs">
         <span>
-          <strong>Indicative BOQ Estimate:</strong> Range {formatINR(s.estimate_range_low, true)} – {formatINR(s.estimate_range_high, true)} (excludes land cost &amp; statutory fees).
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D9A86C] mr-2">
+            Indicative BOQ
+          </span>
+          Range <span className="font-mono tabular-nums">{formatINR(s.estimate_range_low, true)} – {formatINR(s.estimate_range_high, true)}</span> (excludes land &amp; statutory fees).
         </span>
         <div className="flex flex-wrap items-center gap-2">
           <Button
             size="sm"
-            variant="outline"
+            variant="cream"
             onClick={() => downloadFileWithAuth(`/api/planning/${projectId}/boq/csv`, `FORMSTEAD_BOQ_${projectId}.csv`)}
           >
-            <Download className="h-3.5 w-3.5" /> Export CSV
+            <Download className="h-3 w-3" aria-hidden="true" /> Export CSV
           </Button>
-          <Button size="sm" variant="primary" onClick={() => onSaveBOQ(items, regionalTier)} disabled={busy}>
-            <Save className="h-3.5 w-3.5" /> {busy ? "Saving..." : "Recalculate & Save BOQ"}
+          <Button size="sm" variant="secondary" onClick={() => onSaveBOQ(items, regionalTier)} disabled={busy}>
+            <Save className="h-3 w-3" aria-hidden="true" /> {busy ? "Saving..." : "Recalculate & Save"}
           </Button>
         </div>
       </div>
@@ -100,10 +103,10 @@ export function BOQEstimator({ projectId, boq, onSaveBOQ, busy = false }: Props)
             <div className="text-[11px] text-[#5B6470]">Est. Labour (38%)</div>
             <div className="text-base font-semibold text-[#3B6E8C] mt-0.5">{formatINR(s.labour_cost, true)}</div>
           </Card>
-          <Card className="p-3.5 border-[#143D2B]/40 bg-[#FAFBF9]">
-            <div className="text-[11px] text-[#143D2B] font-medium">Overall (incl. 7% Cont.)</div>
-            <div className="text-lg font-semibold text-[#143D2B] mt-0.5">{formatINR(s.estimated_overall_cost, true)}</div>
-          </Card>
+          <div className="bg-[#1B1E21] text-[#F4F1EB] p-4 border border-[#1B1E21]">
+            <div className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#D9A86C]">Overall (incl. 7%)</div>
+            <div className="font-mono text-lg font-semibold text-[#F4F1EB] tabular-nums mt-1">{formatINR(s.estimated_overall_cost, true)}</div>
+          </div>
         </div>
 
         <Card className="lg:col-span-5 p-4 space-y-3">
@@ -118,16 +121,16 @@ export function BOQEstimator({ projectId, boq, onSaveBOQ, busy = false }: Props)
           </div>
           <div className="space-y-2.5 text-xs">
             {[
-              { label: "Civil Structure", val: s.civil_construction_cost, color: "bg-[#143D2B]" },
-              { label: "Finishes & Joinery", val: s.finishing_cost, color: "bg-[#1F7A52]" },
-              { label: "MEP Services", val: s.mep_cost, color: "bg-[#3B6E8C]" },
+              { label: "Civil Structure", val: s.civil_construction_cost, color: "bg-[#1B4332]" },
+              { label: "Finishes & Joinery", val: s.finishing_cost, color: "bg-[#D9A86C]" },
+              { label: "MEP Services", val: s.mep_cost, color: "bg-[#4F6F92]" },
             ].map((bar) => (
               <div key={bar.label} className="space-y-1">
-                <div className="flex justify-between">
+                <div className="flex justify-between font-mono text-[11px] tabular-nums">
                   <span>{bar.label}</span>
-                  <span className="font-mono">{formatINR(bar.val)}</span>
+                  <span>{formatINR(bar.val)}</span>
                 </div>
-                <div className="h-2 w-full rounded bg-[#EEF1ED] overflow-hidden">
+                <div className="h-1.5 w-full bg-[#1C1B19]/10 overflow-hidden">
                   <div className={`h-full ${bar.color}`} style={{ width: `${Math.round((bar.val / maxBar) * 100)}%` }} />
                 </div>
               </div>
@@ -139,7 +142,7 @@ export function BOQEstimator({ projectId, boq, onSaveBOQ, busy = false }: Props)
       {/* Editable BOQ Table */}
       <Card className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#F3F5F2] border-b border-[#E2E6E1] uppercase text-[#4B5563]">
+          <thead className="bg-[#EFECE6] border-b border-[#1C1B19]/14 font-mono text-[10px] uppercase tracking-[0.1em] text-[#605D57]">
             <tr>
               <th className="px-3 py-2.5">Category</th>
               <th className="px-3 py-2.5">Description</th>

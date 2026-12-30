@@ -2,52 +2,39 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Box,
-  Calculator,
-  CheckCircle2,
-  ChevronDown,
-  Compass,
-  Layers,
-  Leaf,
-  Ruler,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Plus, Minus } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
-import { Button, Card } from "@/components/ui/Primitives";
+import { SmoothScrollProvider } from "@/components/landing/SmoothScrollProvider";
+import { ArchitecturalCursor } from "@/components/landing/ArchitecturalCursor";
+import { CinematicHero } from "@/components/landing/CinematicHero";
+import { PlotUnitBar } from "@/components/landing/PlotUnitBar";
+import { PlotToVillaSlider } from "@/components/landing/PlotToVillaSlider";
+import { ShowcaseReel } from "@/components/landing/ShowcaseReel";
+import { TypologyIndex } from "@/components/landing/TypologyIndex";
 
-const HERO_TABS = [
-  { id: "plan", label: "2D Floor Plan", icon: Ruler },
-  { id: "3d", label: "3D Massing", icon: Box },
-  { id: "boq", label: "BOQ & Cost", icon: Calculator },
-  { id: "mep", label: "MEP Services", icon: Zap },
-  { id: "sust", label: "Sustainability", icon: Leaf },
-] as const;
-
-const WORKFLOW_STEPS = [
-  { step: "01", title: "Define Requirements", desc: "Enter plot dimensions in sq.ft, sq.m, Guntha, or Acres, setbacks, orientation, and room counts." },
-  { step: "02", title: "Generate & Validate 2D Plan", desc: "Rule-based layout engine generates rooms and validates overlaps, setbacks, and NBC minimums." },
-  { step: "03", title: "Explore Interactive 3D", desc: "Inspect your villa in real-time Three.js 3D with Daylight/Evening modes and material swaps." },
-  { step: "04", title: "Plan MEP Services", desc: "Overlay preliminary electrical, water supply, and drainage routing with wet-zone clash checks." },
-  { step: "05", title: "Estimate BOQ & Cost", desc: "Review a 13-category Bill of Quantities in ₹ with regional Indian rates and editable line items." },
-  { step: "06", title: "Assess & Export Report", desc: "Evaluate water, solar, and embodied carbon, then download a complete PDF feasibility report." },
+const MARQUEE_TERMS = [
+  "GUNTHA & ACRES",
+  "SETBACK VALIDATION",
+  "3D MASSING",
+  "MEP CLASH CHECK",
+  "₹ 13-CATEGORY BOQ",
+  "SOLAR & RAINWATER",
+  "NBC 2016 CHECKS",
+  "PDF DOSSIER",
 ];
 
 const FAQS = [
   {
     q: "Are the generated 2D floor plans ready for municipal submission or construction?",
-    a: "No. FORMSTEAD generates preliminary architectural concept layouts and geometric validations to test feasibility, circulation, and budgets early. Final working drawings must be stamped by a licensed architect and structural engineer.",
+    a: "No. FORMSTEAD produces preliminary architectural concept layouts and geometric validations to test feasibility, circulation, and budgets early. Final working drawings must be stamped by a licensed architect and structural engineer.",
   },
   {
     q: "Which Indian land measurement units does FORMSTEAD support?",
-    a: "You can input and convert between Square Feet (sq.ft), Square Metres (sq.m), Guntha (1,089 sq.ft), and Acres (43,560 sq.ft).",
+    a: "Input and convert live between Square Feet (sq.ft), Square Metres (sq.m), Guntha (1,089 sq.ft), and Acres (43,560 sq.ft).",
   },
   {
     q: "How are BOQ construction costs calculated?",
-    a: "Quantities are derived directly from your 2D/3D room geometry, wall perimeters, openings, and selected material finishes, multiplied by configurable regional Indian market rates.",
+    a: "Quantities derive directly from your 2D/3D room geometry, wall perimeters, openings, and selected material finishes — multiplied by configurable regional Indian market rates across Metro Tier-1, Pune / Tier-1, Tier-2, and Semi-Urban tiers.",
   },
   {
     q: "Is the Sustainability Score an official IGBC or GRIHA certification?",
@@ -56,391 +43,304 @@ const FAQS = [
 ];
 
 export default function LandingPage() {
-  const [activeTab, setActiveTab] = useState<(typeof HERO_TABS)[number]["id"]>("plan");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9F7]">
-      <Navbar />
+    <SmoothScrollProvider>
+      <ArchitecturalCursor />
+      <div className="min-h-screen flex flex-col bg-[#1B1E21]">
+        <Navbar variant="hero" />
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#E2E6E1] arch-grid-bg">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C9D6CC] bg-white px-3 py-1 text-xs font-medium text-[#143D2B]">
-                <Compass className="h-3.5 w-3.5 text-[#1F7A52]" />
-                Indian Residential Concept &amp; Feasibility Studio
-              </div>
+        <main>
+          {/* BAND 1: Pinned Solco-style Plot → Form → Loggia → Interior scroll journey */}
+          <CinematicHero />
 
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#111827] leading-[1.12]">
-                Design Smarter. Build Better.{" "}
-                <span className="text-[#143D2B]">Before You Build.</span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-xl">
-                From your first residential requirement to a validated architectural concept,
-                estimated construction cost, and sustainability assessment — plan your home with confidence.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link href="/signup">
-                  <Button size="lg" variant="primary">
-                    Start Your Project
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <a href="#platform">
-                  <Button size="lg" variant="outline">
-                    Explore Platform
-                  </Button>
-                </a>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#E2E6E1] max-w-lg">
-                <div>
-                  <div className="text-xs text-[#5B6470]">Land Units</div>
-                  <div className="text-sm font-semibold text-[#111827]">Sq.ft · Guntha · Acres</div>
+          {/* BAND 2: Matte Architectural Charcoal Manifesto + Live Plot Unit Converter */}
+          <section className="relative bg-[#1B1E21] text-[#F4F1EB] pt-16 pb-20 sm:pt-24 sm:pb-28 arch-grid-dark">
+            <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-16">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div className="lg:col-span-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9A86C]">
+                  01 / The Premise
                 </div>
-                <div>
-                  <div className="text-xs text-[#5B6470]">Cost Engine</div>
-                  <div className="text-sm font-semibold text-[#111827]">13-Category ₹ BOQ</div>
-                </div>
-                <div>
-                  <div className="text-xs text-[#5B6470]">Deliverable</div>
-                  <div className="text-sm font-semibold text-[#111827]">PDF Feasibility Report</div>
-                </div>
-              </div>
-            </div>
-
-            {/* INTERACTIVE HERO ARCHITECTURAL PREVIEW */}
-            <div className="lg:col-span-6">
-              <Card className="overflow-hidden border-[#D4DCD5] shadow-md">
-                <div className="flex items-center justify-between border-b border-[#E2E6E1] bg-[#F3F5F2] px-4 py-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#143D2B]" />
-                    <span className="text-xs font-medium text-[#111827]">
-                      Preview: Contemporary Indian Villa · 5 Guntha · G+1
-                    </span>
+                <div className="lg:col-span-9 space-y-6">
+                  <p className="font-serif text-[clamp(1.75rem,3.6vw,3.1rem)] leading-[1.18] tracking-[-0.01em] text-[#F4F1EB]">
+                    Formstead is an engineering-first concept studio for Indian homeowners, architects,
+                    and civil engineers — turning any raw plot into a{" "}
+                    <span className="italic text-[#D9A86C]">validated plan,</span>{" "}
+                    interactive 3D villa, MEP service map, and ₹ BOQ{" "}
+                    <span className="italic text-[#D9A86C]">before you commit capital.</span>
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-6 border-t border-[#F4F1EB]/14">
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9BA0A6]">
+                        Land Units
+                      </div>
+                      <div className="mt-1 text-sm text-[#F4F1EB]">
+                        Sq.ft · Sq.m · Guntha · Acres
+                      </div>
+                    </div>
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9BA0A6]">
+                        Cost Engine
+                      </div>
+                      <div className="mt-1 text-sm text-[#F4F1EB] tabular-nums">
+                        13-Category Geometry-Driven ₹ BOQ
+                      </div>
+                    </div>
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9BA0A6]">
+                        Deliverable
+                      </div>
+                      <div className="mt-1 text-sm text-[#F4F1EB]">
+                        Branded PDF Feasibility Dossier
+                      </div>
+                    </div>
                   </div>
-                  <span className="text-[11px] font-mono text-[#1F7A52]">CONCEPT STUDIO</span>
+                </div>
+              </div>
+
+              {/* Interactive USP Strip */}
+              <PlotUnitBar />
+
+              {/* Interactive Before/After Architectural Shutter */}
+              <PlotToVillaSlider />
+            </div>
+          </section>
+
+          {/* BAND 3: Outlined Engineering Marquee (Solco signature divider) */}
+          <div
+            className="relative overflow-hidden bg-[#1B1E21] border-t border-b border-[#F4F1EB]/14 py-6 sm:py-8 select-none"
+            aria-hidden="true"
+          >
+            <div className="animate-marquee flex items-center gap-8 sm:gap-12">
+              {[...MARQUEE_TERMS, ...MARQUEE_TERMS].map((term, idx) => (
+                <React.Fragment key={`${term}-${idx}`}>
+                  <span className="font-display font-bold uppercase text-2xl sm:text-5xl tracking-[0.04em] text-stroke-dark whitespace-nowrap">
+                    {term}
+                  </span>
+                  <span className="text-[#D9A86C] text-sm sm:text-lg">◆</span>
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+
+          {/* Seamless atmospheric transition: Charcoal → Warm Alabaster */}
+          <div className="blend-dark-to-light h-24 sm:h-32 w-full" aria-hidden="true" />
+
+          {/* BAND 4: Warm Alabaster Interactive Module Showcase (01–04) */}
+          <ShowcaseReel />
+
+          {/* Seamless atmospheric transition: Warm Alabaster → Matte Charcoal */}
+          <div className="blend-light-to-dark h-24 sm:h-32 w-full" aria-hidden="true" />
+
+          {/* BAND 5: Matte Charcoal Residential Typology Index */}
+          <TypologyIndex />
+
+          {/* Seamless atmospheric transition: Matte Charcoal → Warm Alabaster */}
+          <div className="blend-dark-to-light h-24 sm:h-32 w-full" aria-hidden="true" />
+
+          {/* BAND 6: Warm Alabaster Comparison & FAQ */}
+          <section
+            id="compare"
+            className="bg-[#EFECE6] text-[#1C1B19] py-16 sm:py-24"
+          >
+            <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-20">
+              {/* Comparison Matrix */}
+              <div>
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1B4332] mb-2">
+                      04 / Why Formstead
+                    </div>
+                    <h2 className="font-display font-bold uppercase tracking-[-0.03em] text-[clamp(1.75rem,4vw,3rem)] leading-[0.95]">
+                      SKETCHES{" "}
+                      <span className="font-serif italic font-normal lowercase text-[#605D57]">
+                        vs. structured feasibility.
+                      </span>
+                    </h2>
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap gap-1 border-b border-[#E2E6E1] bg-white px-3 py-2">
-                  {HERO_TABS.map((tab) => {
-                    const Icon = tab.icon;
-                    const active = activeTab === tab.id;
+                <div className="overflow-x-auto border-t border-[#1C1B19]/16">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#1C1B19]/16 font-mono text-[10px] uppercase tracking-[0.14em] text-[#605D57]">
+                        <th className="py-4 pr-6 font-medium">Discipline</th>
+                        <th className="py-4 px-6 font-medium">Disconnected Spreadsheets</th>
+                        <th className="py-4 pl-6 font-medium text-[#1B4332]">Formstead Studio</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#1C1B19]/12 text-xs sm:text-sm">
+                      {[
+                        [
+                          "2D Layout & Setbacks",
+                          "Manual drafting prone to setback & overlap errors",
+                          "Interactive SVG synced with live overlap & NBC validation",
+                        ],
+                        [
+                          "3D Spatial Study",
+                          "Static renders disconnected from plan edits",
+                          "Real-time PBR 3D studio with cutaway, explode & sun path",
+                        ],
+                        [
+                          "MEP Coordination",
+                          "Discovered only after masonry begins on site",
+                          "Preliminary electrical, water & SWR overlay with clash checks",
+                        ],
+                        [
+                          "BOQ Costing (₹)",
+                          "Generic per-sq.ft thumb rules",
+                          "13-category geometry-driven ₹ BOQ + regional rates + CSV",
+                        ],
+                        [
+                          "Client Deliverable",
+                          "Scattered PDFs, CAD files & WhatsApp quotes",
+                          "One-click branded architectural feasibility dossier",
+                        ],
+                      ].map(([disc, oldWay, newWay]) => (
+                        <tr key={disc}>
+                          <td className="py-5 pr-6 font-medium text-[#1C1B19] whitespace-nowrap">{disc}</td>
+                          <td className="py-5 px-6 text-[#605D57]">{oldWay}</td>
+                          <td className="py-5 pl-6 text-[#1B4332] font-medium">{newWay}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Minimal Editorial FAQ */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div className="lg:col-span-4">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1B4332] mb-2">
+                    05 / Scope &amp; Clarity
+                  </div>
+                  <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl tracking-[-0.02em] leading-[0.95]">
+                    COMMON{" "}
+                    <span className="font-serif italic font-normal lowercase text-[#605D57]">
+                      questions.
+                    </span>
+                  </h3>
+                  <p className="mt-4 text-xs text-[#605D57] leading-relaxed">
+                    Honest boundaries: Formstead accelerates concept &amp; feasibility decisions before
+                    you engage licensed structural and municipal stamping.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-8 border-t border-[#1C1B19]/16">
+                  {FAQS.map((f, idx) => {
+                    const isOpen = openFaq === idx;
                     return (
-                      <button
-                        key={tab.id}
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                          active
-                            ? "bg-[#143D2B] text-white"
-                            : "text-[#4B5563] hover:bg-[#F3F5F2]"
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                        {tab.label}
-                      </button>
+                      <div key={f.q} className="border-b border-[#1C1B19]/14">
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaq(isOpen ? null : idx)}
+                          aria-expanded={isOpen}
+                          className="w-full flex items-center justify-between gap-4 py-5 text-left text-sm sm:text-base font-medium text-[#1C1B19] cursor-pointer hover:text-[#1B4332] transition-colors"
+                        >
+                          <span>{f.q}</span>
+                          {isOpen ? (
+                            <Minus className="h-4 w-4 shrink-0 text-[#1B4332]" aria-hidden="true" />
+                          ) : (
+                            <Plus className="h-4 w-4 shrink-0 text-[#605D57]" aria-hidden="true" />
+                          )}
+                        </button>
+                        {isOpen && (
+                          <div className="pb-6 pr-8 text-sm text-[#605D57] leading-relaxed">
+                            {f.a}
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>
-
-                <div className="p-5 bg-[#FAFBF9] min-h-[300px] flex flex-col justify-between">
-                  {activeTab === "plan" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
-                      <svg viewBox="0 0 420 220" className="w-full h-52 border border-[#D4DCD5] bg-white rounded">
-                        {/* Setback dashed */}
-                        <rect x="20" y="16" width="380" height="188" fill="none" stroke="#1F7A52" strokeDasharray="4 4" strokeWidth="1" />
-                        {/* Rooms */}
-                        <rect x="40" y="28" width="110" height="65" fill="#E5E7EB" stroke="#143D2B" strokeWidth="1.5" />
-                        <text x="95" y="62" textAnchor="middle" fontSize="10" fill="#111827">Parking (12x14)</text>
-                        <rect x="150" y="28" width="230" height="65" fill="#E8F2EC" stroke="#143D2B" strokeWidth="1.5" />
-                        <text x="265" y="62" textAnchor="middle" fontSize="10" fill="#111827">Living Room (22x14)</text>
-                        <rect x="40" y="93" width="80" height="60" fill="#FDE68A" stroke="#143D2B" strokeWidth="1.5" />
-                        <text x="80" y="125" textAnchor="middle" fontSize="9" fill="#111827">Staircase</text>
-                        <rect x="120" y="93" width="140" height="60" fill="#EEF4F8" stroke="#143D2B" strokeWidth="1.5" />
-                        <text x="190" y="125" textAnchor="middle" fontSize="10" fill="#111827">Dining Area</text>
-                        <rect x="260" y="93" width="120" height="60" fill="#FDF3E7" stroke="#143D2B" strokeWidth="1.5" />
-                        <text x="320" y="125" textAnchor="middle" fontSize="10" fill="#111827">Kitchen + Utility</text>
-                        <rect x="40" y="153" width="260" height="42" fill="#F3F4F6" stroke="#143D2B" strokeWidth="1.5" />
-                        <text x="170" y="177" textAnchor="middle" fontSize="10" fill="#111827">Guest Bedroom (16x11)</text>
-                        <rect x="300" y="153" width="80" height="42" fill="#E0F2FE" stroke="#143D2B" strokeWidth="1.5" />
-                        <text x="340" y="177" textAnchor="middle" fontSize="9" fill="#111827">Bath</text>
-                      </svg>
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="inline-flex items-center gap-1.5 text-[#14532D] font-medium">
-                          <CheckCircle2 className="h-3.5 w-3.5" /> Geometry Validated · Zero Overlaps · Setbacks Clear
-                        </span>
-                        <span className="font-mono text-[#5B6470]">2,480 sq.ft</span>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeTab === "3d" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
-                      <svg viewBox="0 0 420 220" className="w-full h-52 border border-[#D4DCD5] bg-gradient-to-b from-[#EDF2F7] to-[#F8F9F7] rounded">
-                        {/* Contemporary Indian Villa Isometric Illustration */}
-                        <polygon points="80,155 210,195 340,155 210,115" fill="#D5DDD6" stroke="#143D2B" strokeWidth="1" />
-                        {/* Ground floor */}
-                        <polygon points="100,145 210,180 210,130 100,95" fill="#F1EFE9" stroke="#143D2B" strokeWidth="1.2" />
-                        <polygon points="210,180 320,145 320,95 210,130" fill="#DCE2DB" stroke="#143D2B" strokeWidth="1.2" />
-                        {/* First floor overhang */}
-                        <polygon points="110,95 210,127 210,80 110,48" fill="#FFFFFF" stroke="#143D2B" strokeWidth="1.2" />
-                        <polygon points="210,127 310,95 310,48 210,80" fill="#E6EBE7" stroke="#143D2B" strokeWidth="1.2" />
-                        {/* Roof slab */}
-                        <polygon points="104,48 210,16 316,48 210,80" fill="#143D2B" opacity="0.9" />
-                        {/* Glazing */}
-                        <polygon points="130,105 185,123 185,155 130,137" fill="#3B6E8C" opacity="0.7" />
-                        <polygon points="230,98 285,80 285,105 230,123" fill="#3B6E8C" opacity="0.7" />
-                      </svg>
-                      <div className="flex items-center justify-between text-xs text-[#4B5563]">
-                        <span>Interactive Three.js 3D Studio · Daylight &amp; Evening Modes</span>
-                        <span className="font-mono text-[#143D2B]">Orbit · Floor Slice</span>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeTab === "boq" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-2.5">
-                      <div className="grid grid-cols-3 gap-2.5">
-                        <div className="rounded border border-[#E2E6E1] bg-white p-3">
-                          <div className="text-[11px] text-[#5B6470]">Civil Structure</div>
-                          <div className="text-sm font-semibold text-[#111827]">₹31.40 L</div>
-                        </div>
-                        <div className="rounded border border-[#E2E6E1] bg-white p-3">
-                          <div className="text-[11px] text-[#5B6470]">MEP Services</div>
-                          <div className="text-sm font-semibold text-[#111827]">₹7.85 L</div>
-                        </div>
-                        <div className="rounded border border-[#E2E6E1] bg-white p-3">
-                          <div className="text-[11px] text-[#5B6470]">Finishes &amp; Joinery</div>
-                          <div className="text-sm font-semibold text-[#111827]">₹14.20 L</div>
-                        </div>
-                      </div>
-                      <div className="rounded border border-[#E2E6E1] bg-white p-3 text-xs space-y-1.5">
-                        <div className="flex justify-between"><span>RCC Structure (M25 / Fe550D)</span><span className="font-mono">₹16,98,800</span></div>
-                        <div className="flex justify-between"><span>Double-Charged Vitrified Flooring</span><span className="font-mono">₹3,19,400</span></div>
-                        <div className="flex justify-between"><span>UPVC Double-Glazed Windows</span><span className="font-mono">₹2,07,360</span></div>
-                        <div className="flex justify-between border-t border-[#E2E6E1] pt-1.5 font-semibold text-[#143D2B]">
-                          <span>Indicative Overall Estimate (incl. 7% contingency)</span>
-                          <span className="font-mono">₹57.19 Lakhs</span>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeTab === "mep" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
-                      <div className="grid grid-cols-3 gap-2.5 text-xs">
-                        <div className="rounded border border-[#FECACA] bg-[#FEF2F2] p-3">
-                          <div className="font-semibold text-[#991B1B]">Electrical</div>
-                          <div className="text-[#4B5563] mt-1">3-Phase DB, lighting, fan &amp; 16A circuits</div>
-                        </div>
-                        <div className="rounded border border-[#BFDBFE] bg-[#EFF6FF] p-3">
-                          <div className="font-semibold text-[#1E40AF]">Water Supply</div>
-                          <div className="text-[#4B5563] mt-1">8,000 L UGT, OHT &amp; wet-zone lines</div>
-                        </div>
-                        <div className="rounded border border-[#A7F3D0] bg-[#ECFDF5] p-3">
-                          <div className="font-semibold text-[#14532D]">Drainage</div>
-                          <div className="text-[#4B5563] mt-1">SWR traps, inspection chambers &amp; outlet</div>
-                        </div>
-                      </div>
-                      <div className="rounded border border-[#E2E6E1] bg-white p-3 text-xs text-[#4B5563]">
-                        Automated proximity check flags switchboards or sockets placed within 2.5 ft of wet-zone plumbing points.
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeTab === "sust" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-2.5">
-                      <div className="grid grid-cols-2 gap-2.5 text-xs">
-                        <div className="rounded border border-[#E2E6E1] bg-white p-3">
-                          <div className="text-[#5B6470]">Rainwater Harvesting Potential</div>
-                          <div className="text-base font-semibold text-[#143D2B]">78,400 L / year</div>
-                        </div>
-                        <div className="rounded border border-[#E2E6E1] bg-white p-3">
-                          <div className="text-[#5B6470]">Rooftop Solar Potential</div>
-                          <div className="text-base font-semibold text-[#1F7A52]">6.8 kW (~82% offset)</div>
-                        </div>
-                        <div className="rounded border border-[#E2E6E1] bg-white p-3">
-                          <div className="text-[#5B6470]">Indicative Embodied Carbon</div>
-                          <div className="text-base font-semibold text-[#111827]">96.4 tCO2e</div>
-                        </div>
-                        <div className="rounded border border-[#E2E6E1] bg-white p-3">
-                          <div className="text-[#5B6470]">Composite Score (Preliminary)</div>
-                          <div className="text-base font-semibold text-[#3B6E8C]">79 / 100</div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </div>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FIVE CORE CAPABILITIES */}
-      <section id="platform" className="mx-auto max-w-[1440px] px-4 sm:px-6 py-16">
-        <div className="max-w-2xl mb-10">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#1F7A52]">Platform Capabilities</div>
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#111827] mt-1">
-            Five Integrated Engineering &amp; Design Modules
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {[
-            { icon: Ruler, title: "Plan", sub: "Intelligent 2D Floor Plans", desc: "Rule-based spatial layout with setback, overlap, and NBC dimension validation." },
-            { icon: Box, title: "Visualize", sub: "Interactive 3D Architecture", desc: "Live Three.js 3D massing with floor slicing, daylight/evening modes, and materials." },
-            { icon: Calculator, title: "Estimate", sub: "Quantities & Cost (BOQ)", desc: "13-category Bill of Quantities in ₹ with regional rates and CSV export." },
-            { icon: Leaf, title: "Assess", sub: "Sustainability & Impact", desc: "Water balance, rooftop solar potential, embodied carbon, and accessibility checks." },
-            { icon: Zap, title: "Plan Services", sub: "Electrical, Water & Drainage", desc: "Color-coded MEP routing overlays with automated wet-zone clash alerts." },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <Card key={item.title} className="p-5 flex flex-col gap-3 hover:border-[#143D2B]/40 transition-colors">
-                <div className="h-9 w-9 rounded-md bg-[#EEF3EF] text-[#143D2B] flex items-center justify-center">
-                  <Icon className="h-4 w-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#1F7A52]">{item.title}</div>
-                  <h3 className="text-sm font-semibold text-[#111827] mt-0.5">{item.sub}</h3>
-                </div>
-                <p className="text-xs text-[#4B5563] leading-relaxed">{item.desc}</p>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* SIX-STEP WORKFLOW */}
-      <section className="border-y border-[#E2E6E1] bg-white py-16">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-          <div className="max-w-2xl mb-10">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1F7A52]">End-to-End Workflow</div>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#111827] mt-1">
-              Six Steps from Plot Brief to Feasibility Report
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {WORKFLOW_STEPS.map((s) => (
-              <div key={s.step} className="rounded-lg border border-[#E2E6E1] bg-[#FAFBF9] p-5">
-                <span className="font-mono text-xs font-semibold text-[#3B6E8C]">STEP {s.step}</span>
-                <h3 className="text-base font-semibold text-[#111827] mt-1">{s.title}</h3>
-                <p className="text-xs text-[#4B5563] mt-2 leading-relaxed">{s.desc}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* BENEFITS & COMPARISON */}
-      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 py-16 space-y-14">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="p-6 space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#143D2B]">
-              <ShieldCheck className="h-4 w-4" /> FOR HOMEOWNERS
             </div>
-            <h3 className="text-lg font-semibold text-[#111827]">Clarity Before You Commit Capital</h3>
-            <ul className="space-y-2 text-sm text-[#4B5563]">
-              <li>• Convert Guntha or Acres into exact buildable footprints with setbacks.</li>
-              <li>• Walk through your 3BHK/4BHK villa in 3D before hiring a contractor.</li>
-              <li>• Understand realistic ₹ civil, MEP, and finishing cost ranges upfront.</li>
-            </ul>
-          </Card>
+          </section>
 
-          <Card className="p-6 space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#3B6E8C]">
-              <Layers className="h-4 w-4" /> FOR ARCHITECTS &amp; CIVIL ENGINEERS
-            </div>
-            <h3 className="text-lg font-semibold text-[#111827]">Rapid Concept &amp; Feasibility Sprints</h3>
-            <ul className="space-y-2 text-sm text-[#4B5563]">
-              <li>• Generate baseline room zoning and validate setbacks in seconds.</li>
-              <li>• Demonstrate material swaps and cost impact live during client meetings.</li>
-              <li>• Export structured PDF feasibility dossiers and CSV BOQ schedules.</li>
-            </ul>
-          </Card>
-        </div>
+          {/* Seamless atmospheric transition: Warm Alabaster → Dusk Slate Blue */}
+          <div className="blend-light-to-dusk h-24 sm:h-32 w-full" aria-hidden="true" />
 
-        {/* COMPARISON TABLE */}
-        <div>
-          <h3 className="text-xl font-semibold text-[#111827] mb-4">Traditional Early Planning vs. FORMSTEAD</h3>
-          <div className="overflow-x-auto rounded-lg border border-[#E2E6E1] bg-white">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-[#F3F5F2] text-xs uppercase text-[#4B5563] border-b border-[#E2E6E1]">
-                <tr>
-                  <th className="px-4 py-3">Capability</th>
-                  <th className="px-4 py-3">Disconnected Spreadsheets &amp; Sketches</th>
-                  <th className="px-4 py-3 text-[#143D2B]">FORMSTEAD Studio</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E2E6E1] text-xs sm:text-sm">
-                <tr>
-                  <td className="px-4 py-3 font-medium">2D Layout &amp; Setback Checks</td>
-                  <td className="px-4 py-3 text-[#5B6470]">Manual drafting, prone to setback errors</td>
-                  <td className="px-4 py-3 text-[#143D2B] font-medium">Interactive SVG with live overlap &amp; setback validation</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-medium">3D Spatial Preview</td>
-                  <td className="px-4 py-3 text-[#5B6470]">Static renders disconnected from plan edits</td>
-                  <td className="px-4 py-3 text-[#143D2B] font-medium">Real-time Three.js 3D synced with 2D &amp; materials</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-medium">BOQ Costing (₹)</td>
-                  <td className="px-4 py-3 text-[#5B6470]">Generic per-sq.ft thumb rules</td>
-                  <td className="px-4 py-3 text-[#143D2B] font-medium">13-category geometry-driven BOQ + CSV export</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-medium">Feasibility Dossier</td>
-                  <td className="px-4 py-3 text-[#5B6470]">Scattered files across tools</td>
-                  <td className="px-4 py-3 text-[#143D2B] font-medium">One-click branded PDF architectural report</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* FAQ */}
-        <div className="max-w-3xl">
-          <h3 className="text-xl font-semibold text-[#111827] mb-4">Frequently Asked Questions</h3>
-          <div className="space-y-2.5">
-            {FAQS.map((f, idx) => (
-              <Card key={f.q} className="overflow-hidden">
-                <button
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-medium text-[#111827] cursor-pointer"
-                >
-                  <span>{f.q}</span>
-                  <ChevronDown className={`h-4 w-4 text-[#5B6470] transition-transform ${openFaq === idx ? "rotate-180" : ""}`} />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-4 pb-3.5 text-xs text-[#4B5563] leading-relaxed border-t border-[#F1F3F0] pt-2.5">
-                    {f.a}
+          {/* BAND 7: Dusk Slate Blue Finale (Solco closing band with architectural elevation plate) */}
+          <section className="relative bg-[#4F6F92] text-[#F6F4EF] py-20 sm:py-28 overflow-hidden">
+            <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-7 space-y-6">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F0DEC4]">
+                    06 / Ready to Plan
                   </div>
-                )}
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+                  <h2 className="font-display font-bold uppercase tracking-[-0.03em] leading-[0.9] text-[clamp(2.4rem,6vw,5.2rem)]">
+                    BUILT FOR INDIA,
+                    <br />
+                    <span className="font-serif italic font-normal lowercase text-[#F0DEC4]">
+                      before you build.
+                    </span>
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#D7E2EE] max-w-lg leading-relaxed">
+                    Regional Indian cost calibrations across Pune, Bengaluru, Hyderabad, Mumbai,
+                    Tier-2, and Semi-Urban markets. Create your first project brief in under two minutes.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <Link
+                      href="/signup"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#F6F4EF] text-[#1B1E21] px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] hover:bg-[#F0DEC4] transition-colors"
+                    >
+                      Start Your Project
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href="/login"
+                      className="inline-flex items-center rounded-full border border-[#F6F4EF]/45 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F6F4EF] hover:bg-[#F6F4EF]/12 transition-colors"
+                    >
+                      Log In to Studio
+                    </Link>
+                  </div>
+                </div>
 
-      {/* FOOTER */}
-      <footer className="mt-auto border-t border-[#E2E6E1] bg-white py-8">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#5B6470]">
-          <div>
-            <div className="font-semibold text-[#143D2B]">FORMSTEAD – Residential Concept &amp; Feasibility Studio</div>
-            <div className="mt-0.5">Designed for Indian residential planning · Pune · Bengaluru · Hyderabad · Mumbai</div>
+                {/* Crisp Museum-Grade Elevation Drawing Card */}
+                <div className="lg:col-span-5">
+                  <div className="bg-[#F7F5F0] p-4 sm:p-6 border border-[#F6F4EF]/30">
+                    <img
+                      src="/assets/hero/elevation-plate.webp"
+                      alt="Minimalist architectural front elevation drawing of a contemporary Indian G+1 cantilevered villa"
+                      className="w-full h-auto object-contain"
+                    />
+                    <div className="mt-4 pt-3 border-t border-[#1C1B19]/12 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#605D57]">
+                      <span>FIG. 01 · FRONT ELEVATION</span>
+                      <span>G+1 · SCALE 1:100</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        {/* Refined Minimal Footer */}
+        <footer className="bg-[#1B1E21] text-[#9BA0A6] border-t border-[#F4F1EB]/12 py-10">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <div className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#F4F1EB]">
+                FORMSTEAD
+              </div>
+              <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em]">
+                Pune · Bengaluru · Hyderabad · Mumbai · Preliminary Feasibility Studio
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-6 font-mono text-[10px] uppercase tracking-[0.14em]">
+              <a href="mailto:studio@formstead.in" className="hover:text-[#D9A86C] transition-colors">
+                studio@formstead.in
+              </a>
+              <Link href="/login" className="hover:text-[#F4F1EB] transition-colors">
+                Log in
+              </Link>
+              <Link href="/signup" className="hover:text-[#F4F1EB] transition-colors">
+                Create Account
+              </Link>
+            </div>
           </div>
-          <div className="flex items-center gap-5">
-            <span>Contact: studio@formstead.in</span>
-            <Link href="/login" className="hover:text-[#143D2B]">Log in</Link>
-            <Link href="/signup" className="hover:text-[#143D2B]">Create Account</Link>
-          </div>
-        </div>
-      </footer>
-    </div>
+        </footer>
+      </div>
+    </SmoothScrollProvider>
   );
 }

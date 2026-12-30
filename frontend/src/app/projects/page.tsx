@@ -53,22 +53,27 @@ export default function SavedProjectsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#EFECE6] pt-16">
       <Navbar />
-      <main className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 py-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <main className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 py-10 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#1C1B19]/14 pb-6">
           <div>
-            <h1 className="text-2xl font-semibold text-[#111827]">Saved Projects</h1>
-            <p className="text-xs text-[#5B6470]">Manage, duplicate, or open your residential feasibility studies.</p>
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1B4332] mb-1">
+              Project Archive
+            </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-[#1C1B19]">
+              Saved Projects
+            </h1>
           </div>
           <div className="flex items-center gap-3">
             <div className="relative">
-              <Search className="h-3.5 w-3.5 text-[#5B6470] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="h-3.5 w-3.5 text-[#605D57] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search projects..."
-                className="rounded-md border border-[#D4D9D3] bg-white pl-8 pr-3 py-1.5 text-xs focus:border-[#143D2B] focus:outline-none"
+                aria-label="Search projects"
+                className="rounded-[2px] border border-[#1C1B19]/20 bg-[#F7F5F0] pl-8 pr-3 py-2 text-xs text-[#1C1B19] focus:border-[#1B4332] focus-visible:outline-2 focus-visible:outline-[#1B4332]"
               />
             </div>
             <Link href="/projects/new">

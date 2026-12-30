@@ -86,26 +86,29 @@ export default function DashboardPage() {
 
   if (authLoading || !user) {
     return (
-      <div className="min-h-screen bg-[#F8F9F7]">
+      <div className="min-h-screen bg-[#EFECE6] pt-16">
         <Navbar />
-        <div className="mx-auto max-w-[1440px] p-8 text-sm text-[#5B6470]">Loading workspace...</div>
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 py-10 space-y-4 animate-pulse">
+          <div className="h-8 w-64 bg-[#1C1B19]/10" />
+          <div className="h-40 w-full bg-[#1C1B19]/6" />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9F7]">
+    <div className="min-h-screen flex flex-col bg-[#EFECE6] pt-16">
       <Navbar />
-      <main className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 py-8 space-y-6">
+      <main className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 py-10 space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#1C1B19]/14 pb-6">
           <div>
-            <h1 className="text-2xl font-semibold text-[#111827]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1B4332] mb-1">
+              Studio Workspace · {user.preferred_region}
+            </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-[#1C1B19]">
               Welcome back, {user.full_name}
             </h1>
-            <p className="text-xs text-[#5B6470] mt-0.5">
-              Residential Concept &amp; Feasibility Studio · {user.preferred_region}
-            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <Button variant="outline" size="md" onClick={handleSeedSample} disabled={seeding}>

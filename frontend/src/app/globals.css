@@ -1,54 +1,151 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8F9F7;
-  --foreground: #111827;
-  --primary: #143D2B;
-  --secondary: #1F7A52;
-  --accent: #3B6E8C;
-  --surface: #FFFFFF;
-  --border: #E2E6E1;
-  --muted: #5B6470;
+  /* Light Alabaster Stone Band */
+  --surface-light: #EFECE6;
+  --surface-light-elevated: #F7F5F0;
+  --ink-light: #1C1B19;
+  --muted-light: #605D57;
+  --border-light: rgba(28, 27, 25, 0.14);
+  --accent-forest: #1B4332;
+  --accent-forest-hover: #245741;
+
+  /* Dark Matte Architectural Charcoal Band */
+  --surface-dark: #1B1E21;
+  --surface-dark-elevated: #24282C;
+  --ink-dark: #F4F1EB;
+  --muted-dark: #9BA0A6;
+  --border-dark: rgba(244, 241, 235, 0.14);
+  --accent-amber: #D9A86C;
+
+  /* Dusk Slate Blue Finale Band */
+  --surface-dusk: #4F6F92;
+  --surface-dusk-elevated: #5C7DA1;
+  --ink-dusk: #F6F4EF;
+  --muted-dusk: #D7E2EE;
+  --accent-cream: #F0DEC4;
+
+  /* Semantic Status (muted architectural) */
+  --status-ok: #1B5E3F;
+  --status-warn: #A36A1F;
+  --status-err: #9B2C2C;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
-  --color-surface: var(--surface);
-  --color-border: var(--border);
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --color-background: var(--surface-light);
+  --color-foreground: var(--ink-light);
+  --color-primary: var(--accent-forest);
+  --color-secondary: var(--accent-amber);
+  --color-accent: var(--surface-dusk);
+  --color-surface: var(--surface-light-elevated);
+  --color-border: var(--border-light);
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--surface-light);
+  color: var(--ink-light);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
-/* Subtle architectural grid background utility */
-.arch-grid-bg {
+/* Explicit accessible focus rings across all themes */
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural drafting grid */
+.arch-grid-light {
   background-image:
-    linear-gradient(to right, rgba(20, 61, 43, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 61, 43, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
+    linear-gradient(to right, rgba(28, 27, 25, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 27, 25, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Custom sleek scrollbars */
+.arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 241, 235, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 235, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Smooth GPU-friendly vignette instead of heavy SVG feTurbulence filter */
+.hero-vignette {
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 32%, rgba(20, 23, 26, 0.52) 100%),
+    linear-gradient(180deg, rgba(20, 23, 26, 0.48) 0%, rgba(20, 23, 26, 0.08) 40%, rgba(20, 23, 26, 0.72) 100%);
+}
+
+/* Seamless band-blend gradient dividers */
+.blend-dark-to-light {
+  background: linear-gradient(180deg, #1B1E21 0%, #2B2D2D 18%, #6D6B65 55%, #CFCAC0 84%, #EFECE6 100%);
+}
+
+.blend-light-to-dark {
+  background: linear-gradient(180deg, #EFECE6 0%, #C6C2B9 22%, #605E59 58%, #25282B 86%, #1B1E21 100%);
+}
+
+.blend-light-to-dusk {
+  background: linear-gradient(180deg, #EFECE6 0%, #D3D7DC 25%, #8BA0B7 62%, #4F6F92 100%);
+}
+
+/* Outlined display typography (Solco marquee & chapter indices) */
+.text-stroke-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(244, 241, 235, 0.55);
+}
+
+.text-stroke-light {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(28, 27, 25, 0.28);
+}
+
+/* Smooth GPU-composited infinite marquee */
+@keyframes formstead-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: formstead-marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Custom sleek architectural scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F3F0;
+  background: #1B1E21;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C6CEC8;
-  border-radius: 4px;
+  background: #4A4F55;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9AA69E;
+  background: #D9A86C;
 }

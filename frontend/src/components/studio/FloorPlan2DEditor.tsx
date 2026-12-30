@@ -103,22 +103,25 @@ export function FloorPlan2DEditor({
   return (
     <div className="space-y-4">
       {/* Preliminary Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#D4DCD5] bg-[#EEF3EF] px-4 py-2.5 text-xs text-[#143D2B]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-[#D9A86C] bg-[#1B1E21] text-[#F4F1EB] px-4 py-3 text-xs">
         <span>
-          <strong>Preliminary Architectural Concept:</strong> Interactive rule-based layout for early feasibility. Not a construction-approved drawing.
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D9A86C] mr-2">
+            Concept Plan
+          </span>
+          Interactive rule-based layout for early feasibility. Drag rooms to reposition &amp; re-validate.
         </span>
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" variant="outline" onClick={onRegenerate} disabled={busy}>
-            <RefreshCw className="h-3.5 w-3.5" /> Generate Plan
+          <Button size="sm" variant="cream" onClick={onRegenerate} disabled={busy}>
+            <RefreshCw className="h-3 w-3" aria-hidden="true" /> Regenerate
           </Button>
-          <Button size="sm" variant="outline" onClick={() => setDraft(floorPlan)} disabled={busy}>
-            <RotateCcw className="h-3.5 w-3.5" /> Reset
+          <Button size="sm" variant="cream" onClick={() => setDraft(floorPlan)} disabled={busy}>
+            <RotateCcw className="h-3 w-3" aria-hidden="true" /> Reset
           </Button>
-          <Button size="sm" variant="outline" onClick={handleExportSVG}>
-            <Download className="h-3.5 w-3.5" /> Export SVG
+          <Button size="sm" variant="cream" onClick={handleExportSVG}>
+            <Download className="h-3 w-3" aria-hidden="true" /> Export SVG
           </Button>
-          <Button size="sm" variant="primary" onClick={() => onSaveAndValidate(draft)} disabled={busy}>
-            <Save className="h-3.5 w-3.5" /> {busy ? "Validating..." : "Validate & Save Plan"}
+          <Button size="sm" variant="secondary" onClick={() => onSaveAndValidate(draft)} disabled={busy}>
+            <Save className="h-3 w-3" aria-hidden="true" /> {busy ? "Validating..." : "Validate & Save"}
           </Button>
         </div>
       </div>
@@ -135,10 +138,10 @@ export function FloorPlan2DEditor({
                     setSelectedFloor(idx);
                     setSelectedRoomId(null);
                   }}
-                  className={`px-3 py-1 rounded text-xs font-medium cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.1em] border cursor-pointer transition-colors ${
                     selectedFloor === idx
-                      ? "bg-[#143D2B] text-white"
-                      : "bg-[#F3F5F2] text-[#374151] hover:bg-[#E5EAE4]"
+                      ? "bg-[#1B1E21] text-[#F4F1EB] border-[#1B1E21]"
+                      : "border-[#1C1B19]/18 text-[#605D57] hover:border-[#1C1B19]"
                   }`}
                 >
                   {idx === 0 ? "Ground Floor" : `Floor ${idx}`}
@@ -160,7 +163,7 @@ export function FloorPlan2DEditor({
             </div>
           </div>
 
-          <div className="overflow-auto rounded border border-[#E2E6E1] bg-[#FAFBF9] h-[520px] flex items-center justify-center">
+          <div className="overflow-auto border border-[#1C1B19]/14 bg-[#EFECE6]/55 h-[520px] flex items-center justify-center">
             <svg
               ref={svgRef}
               viewBox={`0 0 ${svgW} ${svgH}`}

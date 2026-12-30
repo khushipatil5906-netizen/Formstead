@@ -21,14 +21,32 @@ const CATEGORY_LABELS: Record<string, string> = {
   doors_windows: "Doors & Windows",
 };
 
+const CATEGORY_TEXTURE_MAP: Record<string, string> = {
+  flooring: "/assets/textures/travertine.webp",
+  wall_finishes: "/assets/textures/lime_plaster.webp",
+  kitchen: "/assets/textures/floor_tiles_02.webp",
+  bathroom: "/assets/textures/grey_stone.webp",
+  exterior: "/assets/textures/exposed_concrete.webp",
+  doors_windows: "/assets/textures/teak_wood.webp",
+};
+
 export function MaterialStudio({ selectedMaterials, onSelectMaterial, busy = false }: Props) {
   const [catalog, setCatalog] = useState<Record<string, MaterialItem[]>>({});
   const [activeCategory, setActiveCategory] = useState<string>("flooring");
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
-    apiFetch<{ catalog: Record<string, MaterialItem[]> }>("/api/planning/materials-catalog").then((res) => {
-      setCatalog(res.catalog);
-    });
+    const controller = new AbortController();
+    apiFetch<{ catalog: Record<string, MaterialItem[]> }>("/api/planning/materials-catalog", {
+      signal: controller.signal,
+    })
+      .then((res) => setCatalog(res.catalog))
+      .catch((err) => {
+        if (err?.name !== "AbortError") {
+          setLoadError(err instanceof Error ? err.message : "Could not load material catalog.");
+        }
+      });
+    return () => controller.abort();
   }, []);
 
   const items = catalog[activeCategory] || [];
@@ -40,21 +58,31 @@ export function MaterialStudio({ selectedMaterials, onSelectMaterial, busy = fal
   };
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-md border border-[#D4DCD5] bg-[#EEF3EF] px-4 py-2.5 text-xs text-[#143D2B]">
-        <strong>Indicative Material Rates:</strong> Selecting a finish updates both your 3D visualization and 13-category BOQ estimate. Rates shown are sample Indian market estimates, not live supplier quotes.
+    <div className="space-y-5">
+      <div className="border-l-2 border-[#D9A86C] bg-[#1B1E21] text-[#F4F1EB] px-4 py-3 text-xs leading-relaxed">
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D9A86C] mr-2">
+          Indicative Rates
+        </span>
+        Selecting a finish live-updates your PBR 3D Studio, 13-category ₹ BOQ, and embodied carbon score.
       </div>
 
+      {loadError && (
+        <div role="alert" className="border border-[#9B2C2C]/35 bg-[#9B2C2C]/8 px-4 py-3 font-mono text-xs text-[#9B2C2C]">
+          {loadError}
+        </div>
+      )}
+
       {/* Category Tabs */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
           <button
             key={key}
+            type="button"
             onClick={() => setActiveCategory(key)}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
+            className={`px-4 py-2 rounded-full font-mono text-[10px] uppercase tracking-[0.12em] border cursor-pointer transition-colors ${
               activeCategory === key
-                ? "bg-[#143D2B] text-white"
-                : "bg-white border border-[#D4D9D3] text-[#374151] hover:bg-[#F3F5F2]"
+                ? "bg-[#1B1E21] text-[#F4F1EB] border-[#1B1E21]"
+                : "bg-transparent border-[#1C1B19]/20 text-[#605D57] hover:border-[#1C1B19] hover:text-[#1C1B19]"
             }`}
           >
             {label}
@@ -62,49 +90,66 @@ export function MaterialStudio({ selectedMaterials, onSelectMaterial, busy = fal
         ))}
       </div>
 
-      {/* Material Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* Material Grid with real PBR Texture Preview Swatches */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((item) => {
           const isSelected = current?.id === item.id;
+          const texSrc = CATEGORY_TEXTURE_MAP[activeCategory];
           return (
             <Card
               key={item.id}
-              className={`p-4 flex flex-col justify-between gap-4 ${
-                isSelected ? "border-[#143D2B] ring-1 ring-[#143D2B]" : ""
+              className={`overflow-hidden flex flex-col justify-between transition-colors ${
+                isSelected ? "border-[#1B4332] ring-1 ring-[#1B4332]" : "hover:border-[#1C1B19]/35"
               }`}
             >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
+              <div>
+                {/* Blended PBR Swatch Banner */}
+                <div className="relative h-24 w-full overflow-hidden border-b border-[#1C1B19]/12">
                   <div
-                    className="h-12 w-12 rounded-md border border-[#D4D9D3] shrink-0 shadow-inner"
+                    className="absolute inset-0"
                     style={{ backgroundColor: item.color_hex }}
                   />
-                  <div className="flex-1">
-                    <h4 className="text-sm font-semibold text-[#111827]">{item.name}</h4>
-                    <div className="text-xs font-mono text-[#1F7A52] mt-0.5">
-                      ₹{item.price_per_unit} / {item.unit}
+                  {texSrc && (
+                    <img
+                      src={texSrc}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover mix-blend-multiply opacity-55"
+                    />
+                  )}
+                  {isSelected && (
+                    <div className="absolute top-2.5 right-2.5 bg-[#1B4332] text-[#F4F1EB] px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em]">
+                      Active
                     </div>
-                  </div>
+                  )}
                 </div>
-                <p className="text-xs text-[#4B5563] leading-relaxed">{item.description}</p>
+
+                <div className="p-5 space-y-2">
+                  <h4 className="font-display text-sm font-semibold uppercase tracking-[-0.01em] text-[#1C1B19]">
+                    {item.name}
+                  </h4>
+                  <div className="font-mono text-xs text-[#1B4332] tabular-nums">
+                    ₹{item.price_per_unit} / {item.unit}
+                  </div>
+                  <p className="text-xs text-[#605D57] leading-relaxed">{item.description}</p>
+                </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-[#F1F3F0] pt-3">
-                <span className="text-[11px] text-[#5B6470]">
-                  Carbon Factor: {item.embodied_carbon_factor}x
+              <div className="flex items-center justify-between border-t border-[#1C1B19]/10 px-5 py-3.5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#605D57] tabular-nums">
+                  Carbon {item.embodied_carbon_factor}x
                 </span>
                 <Button
                   size="sm"
-                  variant={isSelected ? "secondary" : "outline"}
+                  variant={isSelected ? "primary" : "outline"}
                   onClick={() => handleChoose(item)}
                   disabled={busy || isSelected}
                 >
                   {isSelected ? (
                     <>
-                      <Check className="h-3.5 w-3.5" /> Selected
+                      <Check className="h-3 w-3" aria-hidden="true" /> Selected
                     </>
                   ) : (
-                    "Select Finish"
+                    "Apply Finish"
                   )}
                 </Button>
               </div>

@@ -84,7 +84,7 @@ function buildPlanLabelsTexture(
   const toY = (z: number) => ((z - plot.z[0]) / (plot.z[1] - plot.z[0])) * h;
 
   ctx.fillStyle = "#1E1D1B";
-  ctx.font = "600 22px monospace";
+  ctx.font = "600 18px monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   for (const lbl of plan.labels) {
@@ -123,6 +123,7 @@ function VillaSceneInner({
   progressRef,
   snapNonceRef,
   hintElRef,
+  fpsElRef,
   debugMode,
   showDebug,
   mobileMode,
@@ -137,6 +138,7 @@ function VillaSceneInner({
   progressRef: React.MutableRefObject<number>;
   snapNonceRef: React.MutableRefObject<number>;
   hintElRef: React.RefObject<HTMLDivElement | null>;
+  fpsElRef: React.RefObject<HTMLDivElement | null>;
   debugMode: "walk" | "top-gf" | "top-uf";
   showDebug: boolean;
   mobileMode: boolean;
@@ -232,6 +234,7 @@ function VillaSceneInner({
   });
 
   const lastLabelRef = useRef("");
+  const fpsAccRef = useRef({ frames: 0, elapsed: 0 });
   const tmpTargetPos = useMemo(() => new THREE.Vector3(), []);
   const tmpTargetLook = useMemo(() => new THREE.Vector3(), []);
   const tmpDelta = useMemo(() => new THREE.Vector3(), []);
@@ -320,7 +323,11 @@ function VillaSceneInner({
         : Math.max(0, Math.min(1, 1 - smoothstep(0.18, 0.24, p) + smoothstep(0.92, 0.98, p)));
     if (lampSpotRef.current) lampSpotRef.current.intensity = studioBlend * 520;
     if (hemiRef.current) hemiRef.current.intensity = 1.15 - studioBlend * 0.65;
-    if (sunRef.current) sunRef.current.intensity = 1.25 - studioBlend * 0.85;
+    if (sunRef.current) {
+      sunRef.current.intensity = 1.25 - studioBlend * 0.88;
+      // Single clean lamp shadow on table eliminates shadow-acne moire & stray right-floor triangle!
+      sunRef.current.castShadow = debugMode !== "walk" || studioBlend < 0.75;
+    }
     if (bgRef.current) {
       bgRef.current.setRGB(
         THREE.MathUtils.lerp(0.80, 0.16, studioBlend),
@@ -399,6 +406,18 @@ function VillaSceneInner({
       }
     }
 
+    // Live FPS counter under ?debug=1 (ref-only DOM write, zero React re-renders)
+    if (showDebug && fpsElRef.current) {
+      fpsAccRef.current.frames += 1;
+      fpsAccRef.current.elapsed += Math.max(0.0001, rawDelta);
+      if (fpsAccRef.current.elapsed >= 0.4) {
+        const fps = Math.round(fpsAccRef.current.frames / fpsAccRef.current.elapsed);
+        fpsElRef.current.textContent = `${fps} FPS · ${gl.info.render.calls} DC · ${Math.round(gl.info.render.triangles / 1000)}k tris`;
+        fpsAccRef.current.frames = 0;
+        fpsAccRef.current.elapsed = 0;
+      }
+    }
+
     // Live real metrics for audit/verification
     window.__VILLA_DEBUG__ = {
       drawCalls: gl.info.render.calls,
@@ -430,8 +449,8 @@ function VillaSceneInner({
         shadow-camera-right={32}
         shadow-camera-top={32}
         shadow-camera-bottom={-32}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.045}
+        shadow-bias={-0.0005}
+        shadow-normalBias={0.09}
       />
       <directionalLight position={[-18, 12, 6]} intensity={0.22} color="#B8CBE0" />
 
@@ -448,25 +467,54 @@ function VillaSceneInner({
         decay={1.4}
         castShadow={!mobileMode}
         shadow-mapSize={[shadowSize, shadowSize]}
-        shadow-bias={-0.0003}
-        shadow-normalBias={0.045}
-        shadow-radius={5}
+        shadow-bias={-0.0005}
+        shadow-normalBias={0.09}
+        shadow-radius={6}
       />
 
       <primitive object={gltfScene} />
 
-      {/* Optional ?debug=1 wireframe boxes visualizing furniture empty anchors */}
+      {/* ?debug=1 furniture footprints (filtered by active floor in Top GF / Top UF views!) */}
       {showDebug &&
-        anchors.map((a) => (
-          <mesh
-            key={a.name}
-            position={[a.pos[0], a.pos[1] + a.size[1] * 0.5, a.pos[2]]}
-            rotation={[0, (a.rotY * Math.PI) / 180, 0]}
-          >
-            <boxGeometry args={[a.size[0], a.size[1], a.size[2]]} />
-            <meshBasicMaterial color="#D9480F" wireframe transparent opacity={0.55} />
-          </mesh>
-        ))}
+        anchors
+          .filter((a) => {
+            if (debugMode === "top-gf") return a.floor === 0;
+            if (debugMode === "top-uf") return a.floor === 1;
+            return true;
+          })
+          .map((a) => {
+            const isTop = debugMode !== "walk";
+            const yPos = isTop
+              ? debugMode === "top-gf"
+                ? 3.25
+                : 6.90
+              : a.pos[1] + a.size[1] * 0.5;
+            const col =
+              a.category === "rug"
+                ? "#4F6F92"
+                : a.category === "pendant"
+                  ? "#B07D2B"
+                  : "#D9480F";
+            return (
+              <group
+                key={a.name}
+                position={[a.pos[0], yPos, a.pos[2]]}
+                rotation={[0, (a.rotY * Math.PI) / 180, 0]}
+              >
+                {isTop ? (
+                  <mesh rotation={[-Math.PI / 2, 0, 0]}>
+                    <planeGeometry args={[a.size[0], a.size[2]]} />
+                    <meshBasicMaterial color={col} transparent opacity={a.category === "rug" ? 0.22 : 0.45} side={THREE.DoubleSide} />
+                  </mesh>
+                ) : (
+                  <mesh>
+                    <boxGeometry args={[a.size[0], a.size[1], a.size[2]]} />
+                    <meshBasicMaterial color={col} wireframe transparent opacity={0.55} />
+                  </mesh>
+                )}
+              </group>
+            );
+          })}
 
       {/* Animated drawing pencil riding plan stroke tip (8–14%) */}
       <group ref={pencilRef} visible={false}>
@@ -544,6 +592,7 @@ export function VillaWalkthrough({
   const progressRef = useRef(0);
   const snapNonceRef = useRef(0);
   const hintElRef = useRef<HTMLDivElement>(null);
+  const fpsElRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   const [pathData, setPathData] = useState<CameraPathData | null>(null);
@@ -734,6 +783,7 @@ export function VillaWalkthrough({
                   progressRef={progressRef}
                   snapNonceRef={snapNonceRef}
                   hintElRef={hintElRef}
+                  fpsElRef={fpsElRef}
                   debugMode={debugMode}
                   showDebug={showDebug}
                   mobileMode={mobileMode}
@@ -768,6 +818,14 @@ export function VillaWalkthrough({
             <div className="font-display text-xs sm:text-sm uppercase font-semibold tracking-[0.02em] mt-0.5 truncate">
               {roomLabel}
             </div>
+            {showDebug && (
+              <div
+                ref={fpsElRef}
+                className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#D9A86C] mt-1 tabular-nums"
+              >
+                -- FPS
+              </div>
+            )}
           </div>
 
           <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2 shrink-0">

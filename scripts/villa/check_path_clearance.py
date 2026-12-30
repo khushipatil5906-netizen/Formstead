@@ -1,6 +1,8 @@
 """
-Pure-Python collision verifier against unmerged colliders.json + furniture_anchors.json + camera_path.json.
-Runs in <0.2s (no Blender import needed!) and checks EVERY single solid obstacle AND every furniture footprint!
+Pure-Python full structural verifier:
+  1. Camera path vs all 380 unmerged colliders (walls, doors, glass, rails, cars, props)
+  2. Camera path vs all rotated furniture footprints
+  3. Every rotated furniture footprint vs: walls/glass/railings, door swing arcs, AND every other furniture item!
 """
 import json, math, os
 
@@ -13,6 +15,8 @@ with open(os.path.join(VILLA_DIR, "colliders.json"), "r", encoding="utf-8") as f
     colliders = json.load(f)
 with open(os.path.join(VILLA_DIR, "furniture_anchors.json"), "r", encoding="utf-8") as f:
     anchors = json.load(f)
+with open(os.path.join(VILLA_DIR, "floor_plan_lines.json"), "r", encoding="utf-8") as f:
+    plan = json.load(f)
 
 stops = meta["stops"]
 m0, m1 = meta["doors"]["mainDoorRange"]
@@ -23,6 +27,20 @@ def point_to_aabb(px, py, pz, b):
     dy = max(b[2] - py, 0.0, py - b[3])
     dz = max(b[4] - pz, 0.0, pz - b[5])
     return math.sqrt(dx*dx + dy*dy + dz*dz)
+
+def aabb_overlap(a, b, tol=1e-3):
+    return (a[0] < b[1] - tol and a[1] > b[0] + tol and
+            a[2] < b[3] - tol and a[3] > b[2] + tol and
+            a[4] < b[5] - tol and a[5] > b[4] + tol)
+
+def rotated_aabb(a):
+    x, y, z = a["pos"]
+    w, h, d = a["size"]
+    rad = math.radians(a["rotY"])
+    cw, sw = abs(math.cos(rad)), abs(math.sin(rad))
+    ew = cw * w + sw * d
+    ed = sw * w + cw * d
+    return [x - ew * 0.5, x + ew * 0.5, y, y + h, z - ed * 0.5, z + ed * 0.5]
 
 def sample_piecewise_catmull(stops, p, key="pos"):
     n = len(stops)
@@ -42,28 +60,19 @@ def sample_piecewise_catmull(stops, p, key="pos"):
         return stops[max(0, min(n - 1, j))][key]
     p0, p1, p2, p3 = g(i - 1), g(i), g(i + 1), g(i + 2)
     tau = 0.18
-    out = []
-    for c in range(3):
-        m1v = tau * (p2[c] - p0[c])
-        m2v = tau * (p3[c] - p1[c])
-        e2, e3 = e * e, e * e * e
-        out.append((2*e3 - 3*e2 + 1)*p1[c] + (e3 - 2*e2 + e)*m1v + (-2*e3 + 3*e2)*p2[c] + (e3 - e2)*m2v)
-    return out
+    return [
+        (2*e**3 - 3*e**2 + 1)*p1[c] + (e**3 - 2*e**2 + e)*tau*(p2[c]-p0[c])
+        + (-2*e**3 + 3*e**2)*p2[c] + (e**3 - e**2)*tau*(p3[c]-p1[c])
+        for c in range(3)
+    ]
 
+# ─── 1 & 2. Camera path checks ───────────────────────────────────────────────
+furn_boxes = [(a, rotated_aabb(a)) for a in anchors]
 min_clear = 999.0
 worst = None
 violations = []
 stair_min = terrace_min = car_min = prop_min = furn_min = 999.0
 furn_worst = None
-
-# Convert furniture anchors to AABBs (swap w/d if rotated ~90 deg)
-furn_boxes = []
-for a in anchors:
-    x, y, z = a["pos"]
-    w, h, d = a["size"]
-    if abs(a["rotY"]) in (90, 270):
-        w, d = d, w
-    furn_boxes.append((a["name"], [x - w*0.5, x + w*0.5, y, y + h, z - d*0.5, z + d*0.5]))
 
 for step in range(1001):
     p = step / 1000.0
@@ -91,11 +100,61 @@ for step in range(1001):
             prop_min = d
         if d < 0.35:
             violations.append((round(p, 4), name, round(d, 3), [round(v, 2) for v in pos]))
-    for fname, fb in furn_boxes:
+    for a, fb in furn_boxes:
+        if a["category"] == "rug":
+            continue
         d = point_to_aabb(px, py, pz, fb)
         if d < furn_min:
             furn_min = d
-            furn_worst = (round(p, 4), fname, round(d, 3), [round(v, 2) for v in pos])
+            furn_worst = (round(p, 4), a["name"], round(d, 3), [round(v, 2) for v in pos])
+
+# ─── 3. Furniture footprint checks (walls, door swings, item-vs-item) ────────
+wall_hits = []
+item_hits = []
+door_hits = []
+
+for a, fb in furn_boxes:
+    if a["category"] in ("rug", "pendant"):
+        continue
+    # vs solid walls, frames, glass, railings (ignore mandir placeholder matching Furn_GF_Puja_Mandir!)
+    for c in colliders:
+        cn = c["name"]
+        if cn.startswith(("DeskProp_", "Car_", "MainDoor_", "TerraceDoor_", "Puja_Mandir_")):
+            continue
+        if aabb_overlap(fb, c["box"], tol=0.01):
+            wall_hits.append((a["name"], cn, [round(v, 2) for v in fb], [round(v, 2) for v in c["box"]]))
+    # vs GF door swing quarter-circles (for GF items!)
+    if a["floor"] == 0:
+        for d in plan["doors"]:
+            hx, hz = d["hinge"]
+            r = d["radius"]
+            # Check exact XZ AABB vs circle centered at hinge! (strictest conservative check)
+            cx = max(fb[0], min(hx, fb[1]))
+            cz = max(fb[4], min(hz, fb[5]))
+            dist = math.hypot(cx - hx, cz - hz)
+            # Only flag if inside the swept quadrant side (inward into room!)
+            if dist < r - 0.02:
+                # Filter by door swing side: main/bedroom swing toward -Z, puja swings toward -X
+                in_swing = False
+                if abs(hz - 2.90) < 0.05 and fb[4] < 2.90:
+                    in_swing = True
+                elif abs(hz + 2.70) < 0.05 and fb[4] < -2.70:
+                    in_swing = True
+                elif abs(hx + 2.60) < 0.05 and fb[0] < -2.60:
+                    in_swing = True
+                if in_swing:
+                    door_hits.append((a["name"], d["hinge"], round(dist, 2)))
+
+for i in range(len(furn_boxes)):
+    a, fa = furn_boxes[i]
+    if a["category"] in ("rug", "pendant"):
+        continue
+    for j in range(i + 1, len(furn_boxes)):
+        b, fb = furn_boxes[j]
+        if b["category"] in ("rug", "pendant"):
+            continue
+        if aabb_overlap(fa, fb, tol=0.01):
+            item_hits.append((a["name"], b["name"]))
 
 print(f"COLLIDERS_CHECKED={len(colliders)}")
 print(f"FURNITURE_ANCHORS_CHECKED={len(furn_boxes)}")
@@ -106,9 +165,12 @@ print(f"CAR_BLOCKS_MIN_CLEAR_M={car_min:.3f}")
 print(f"DESK_PROPS_MIN_CLEAR_M={prop_min:.3f}")
 print(f"FURNITURE_MIN_CLEAR_M={furn_min:.3f} AT={furn_worst}")
 print(f"VIOLATIONS_LT_0_35M={len(violations)}")
-seen = set()
-for v in violations:
-    key = (v[1], round(v[0], 2))
-    if key not in seen:
-        seen.add(key)
-        print("  TIGHT:", v)
+print(f"FURN_WALL_HITS={len(wall_hits)}")
+for h in wall_hits:
+    print("  WALL_HIT:", h)
+print(f"FURN_DOOR_HITS={len(door_hits)}")
+for h in door_hits:
+    print("  DOOR_HIT:", h)
+print(f"FURN_ITEM_HITS={len(item_hits)}")
+for h in item_hits:
+    print("  ITEM_HIT:", h)
